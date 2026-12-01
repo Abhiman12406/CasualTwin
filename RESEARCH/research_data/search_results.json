@@ -1,0 +1,282 @@
+[
+  {
+    "url": "https://arxiv.org/abs/2510.09616",
+    "title": "Causal Digital Twins for Cyber-Physical Security",
+    "description": "# Title:Causal Digital Twins for Cyber-Physical Security: A Framework for Robust Anomaly Detection in Industrial Control Systems\nCurrent water system anomaly detection methods rely on correlations, yielding high false alarms and poor root cause analysis.",
+    "angle": "Foundational Causal Digital Twins & CPS Security",
+    "query": "Causal Digital Twins cyber physical systems anomaly detection root cause analysis arXiv"
+  },
+  {
+    "url": "https://arxiv.org/html/2510.09616v1",
+    "title": "Causal Digital Twins for Cyber-Physical Security",
+    "description": "# Causal Digital Twins for Cyber-Physical Security: A Framework for Robust Anomaly Detection in Industrial Control Systems\n## 1 Introduction\nThese correlation-based methods often have high false positive rates, cannot do root cause analysis, and are vulnerable to adversarial attacks that take advantage of missing causal understanding.\n\nWe test our framework using the SWaT dataset, showing better performance than correlation-based methods over 41 cyber-physical attack scenarios, while also giving interpretable root cause analysis and actionable security recommendations.\n\n## 3 Problem Statement\n### 3.1 Limitations of Correlation-Based Digital Twins\n|  |  |  |  |\n|-|-|-|-|\n|  | P\u2061(Y=y\u2223X=x)P(Y=y\\mid X=x) |  | (1) |\n\n### 3.3 Proposed Causal Digital Twin Framework\n|  |  |  |  |\n|-|-|-|-|\n|  | \ud835\udca2=(\ud835\udcb1,\u2130)\\mathcal{G}=(\\mathcal{V},\\mathcal{E}) |  | (6) |\n\nThis enables three critical capabilities: causal anomaly detection using interventional predictions, root cause localization through causal effect quantification, and counterfactual security analysis for defense planning.",
+    "angle": "Foundational Causal Digital Twins & CPS Security",
+    "query": "Causal Digital Twins cyber physical systems anomaly detection root cause analysis arXiv"
+  },
+  {
+    "url": "https://arxiv.org/pdf/2510.09616",
+    "title": "Causal Digital Twins for Cyber-Physical Security",
+    "description": "by M Homaei \u00b7 2025 \u00b7 Cited by 38 \u2014 We validate the framework's main contributions through experiments on causal structure discovery, anomaly detection, root cause analysis, and ...",
+    "angle": "Foundational Causal Digital Twins & CPS Security",
+    "query": "Causal Digital Twins cyber physical systems anomaly detection root cause analysis arXiv"
+  },
+  {
+    "url": "https://arxiv.org/html/2510.09616v2",
+    "title": "Causal Digital Twins for Cyber-Physical Security in Water ...",
+    "description": "Current anomaly detection shows good results, but it cannot separate real causal relations from false correlations, which reduces root cause analysis and ...",
+    "angle": "Foundational Causal Digital Twins & CPS Security",
+    "query": "Causal Digital Twins cyber physical systems anomaly detection root cause analysis arXiv"
+  },
+  {
+    "url": "https://www.researchgate.net/publication/396458282_Causal_Digital_Twins_for_Cyber-Physical_Security_A_Framework_for_Robust_Anomaly_Detection_in_Industrial_Control_Systems",
+    "title": "(PDF) Causal Digital Twins for Cyber-Physical Security",
+    "description": "This limitation results in high false alarm rates and poor root cause analysis. We propose a novel Causal Digital Twin (CDT) framework for cyber ...",
+    "angle": "Foundational Causal Digital Twins & CPS Security",
+    "query": "Causal Digital Twins cyber physical systems anomaly detection root cause analysis arXiv"
+  },
+  {
+    "url": "https://dl.acm.org/doi/10.1145/3691620.3695065",
+    "title": "Root Cause Analysis for Microservice System based on ...",
+    "description": "To gain a better understanding of the current status of causal inference-based root cause analysis techniques for microservice systems, we conduct a ...",
+    "angle": "AIOps & Microservices Causal RCA",
+    "query": "causal root cause analysis microservices cloud distributed systems SCM"
+  },
+  {
+    "url": "https://neubird.ai/resources/root-cause-analysis-microservices-architecture",
+    "title": "Root Cause Analysis for Microservices Architecture",
+    "description": "# Root Cause Analysis for Microservices Architecture\nRoot cause analysis (RCA) for microservices architecture is the practice of tracing a customer-facing symptom back to the single failing service, dependency, or configuration change that triggered it, across a distributed system where dozens of services fail in cascades. In microservices, RCA is harder than in a monolith because a single request crosses many services, telemetry is scattered across metrics, logs, and traces, and the first service to page is rarely the one that broke.\n\n## Why is root cause analysis harder in microservices than in a monolith?\nThree properties of distributed systems make RCA hard:\n\n## What signals do you correlate for microservices root cause analysis?\n| Signal | What it tells you | RCA role |\n|-|-|-|\n| Distributed traces | The request path across services and where it slowed or failed | Pinpoints the hop where latency or errors originate |\n\n## Key takeaways\n- Root cause analysis for microservices traces a customer-facing symptom back to the single failing service, dependency, or change across a distributed, cascading system.",
+    "angle": "AIOps & Microservices Causal RCA",
+    "query": "causal root cause analysis microservices cloud distributed systems SCM"
+  },
+  {
+    "url": "https://engineering.purdue.edu/ECECompSeminar/2022/11/08/root-cause-analysis-of-failures-in-microservices-through-causal-discovery/",
+    "title": "Root Cause Analysis of Failures in Microservices through ...",
+    "description": "We propose a scalable algorithm for rapidly detecting the root cause of failures in complex microservice architectures. ... The proposed technique ...",
+    "angle": "AIOps & Microservices Causal RCA",
+    "query": "causal root cause analysis microservices cloud distributed systems SCM"
+  },
+  {
+    "url": "https://arxiv.org/html/2408.13729v2",
+    "title": "Root Cause Analysis for Microservices based on Causal ...",
+    "description": "Root cause analysis (RCA) is the process of determining why a failure has occurred (Lee et al., 2023) , i.e. finding the root cause of the ...",
+    "angle": "AIOps & Microservices Causal RCA",
+    "query": "causal root cause analysis microservices cloud distributed systems SCM"
+  },
+  {
+    "url": "https://account.scte.org/documents/7666/AI09_Nuemann_6417_paper.pdf",
+    "title": "Causality Based Instant Root Cause Analysis for ... - Log In",
+    "description": "In this paper, we consider a fault in microservices as an intervention in causal inference. The Bayesian-based causal inference algorithms [3] are applied to ...",
+    "angle": "AIOps & Microservices Causal RCA",
+    "query": "causal root cause analysis microservices cloud distributed systems SCM"
+  },
+  {
+    "url": "https://arxiv.org/html/2410.19412v2",
+    "title": "VCDF: A Validated Consensus-Driven Framework for Time ...",
+    "description": "We compare VCDF against four causal discovery paradigms: VAR-LiNGAM, PCMCI, TCDF, and DYNOTEARS. Since TCDF and DYNOTEARS rely on ...",
+    "angle": "Dynamic Causal Discovery for Heterogeneous Time Series",
+    "query": "dynamic causal discovery time series event logs PCMCI Dynotears VAR-LiNGAM"
+  },
+  {
+    "url": "https://www.jair.org/index.php/jair/article/download/13428/26917/34046",
+    "title": "Survey and Evaluation of Causal Discovery Methods for ...",
+    "description": "by CK Assaad \u00b7 2022 \u00b7 Cited by 361 \u2014 We introduce in this survey the major concepts, models, and algorithms proposed so far to in- fer causal relations from observational time series, a task ...",
+    "angle": "Dynamic Causal Discovery for Heterogeneous Time Series",
+    "query": "dynamic causal discovery time series event logs PCMCI Dynotears VAR-LiNGAM"
+  },
+  {
+    "url": "https://cea.hal.science/cea-04138529v1/document",
+    "title": "Causal discovery for time series with constraint-based ... - CEA",
+    "description": "For time series, a recent algorithm,. DYNOTEARS [17] considers dynamic Bayesian networks in which ... VarLiNGAM3, DYNOTEARS4 and PCMCI5 with ...",
+    "angle": "Dynamic Causal Discovery for Heterogeneous Time Series",
+    "query": "dynamic causal discovery time series event logs PCMCI Dynotears VAR-LiNGAM"
+  },
+  {
+    "url": "https://github.com/lcastri/causalflow",
+    "title": "CausalFlow: a Unified Framework for Causality in Time- ...",
+    "description": "CausalFlow is a python library for causal analysis from time-series data. It comprises: F-PCMCI - Filtered-PCMCI; CAnDOIT - CAusal Discovery with ...",
+    "angle": "Dynamic Causal Discovery for Heterogeneous Time Series",
+    "query": "dynamic causal discovery time series event logs PCMCI Dynotears VAR-LiNGAM"
+  },
+  {
+    "url": "https://spiral.imperial.ac.uk/server/api/core/bitstreams/9386fdb2-9c29-4605-82f8-d1700dbf60ff/content",
+    "title": "VCDF: A Validated Consensus-Driven Framework for Time ...",
+    "description": "We compare VCDF against four causal discovery paradigms: VARLiNGAM,. PCMCI, TCDF, and DYNOTEARS. Since TCDF and DYNOTEARS rely on regularization or neural ...",
+    "angle": "Dynamic Causal Discovery for Heterogeneous Time Series",
+    "query": "dynamic causal discovery time series event logs PCMCI Dynotears VAR-LiNGAM"
+  },
+  {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/",
+    "title": "An Introduction to Causal Inference - PMC - NIH",
+    "description": "# An Introduction to Causal Inference[*](https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/#fn20-ijb1203)\n## 3. Structural Models, Diagrams, Causal Effects, and Counterfactuals\n### 3.1. A brief introduction to structural equation models\n#### Figure 5:\nSuch testable implications can be read off the diagrams using a graphical criterion known as _d-separation_ ( [Pearl, 1988](https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/#b62-ijb1203)).\n\n#### Figure 2:\n**Definition 1** ( _d_-separation) _A set S of nodes is said to block a path p if either (i) p contains at least one arrow-emitting node that is in S, or (ii) p contains at least one collision node that is outside S and has no descendant in S._\n\n### 3.2.2. Estimating the effect of interventions\nThis equality endows _\u03b2_ with its causal meaning as \u201ceffect coefficient.\u201d It is extremely important to keep in mind that in structural (as opposed to regressional) models, _\u03b2_ is not \u201cinterpreted\u201d as an effect coefficient but is \u201cproven\u201d to be one by the derivation above. _\u03b2_ will retain this causal interpretation regardless of how _X_ is actually selected (through the function _fX_, [Fig. 2(a)](https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/#f2-ijb1203)) and regardless of whether _UX_ and _UY_ are correlated (as in [Fig. 1(b)](https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/#f1-ijb1203)) or uncorrelated (as in [Fig. 1(a)](https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/#f1-ijb1203)).",
+    "angle": "Correlation vs Intervention & Do-Calculus in Dynamic Systems",
+    "query": "separating correlation from intervention causality Pearl do-calculus structural causal models"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=v90g8uO1sQM&vl=en-US",
+    "title": "Introduction to do-calculus (Judea Pearl's model-based causal ...",
+    "description": "Introduction to do-calculus (Judea Pearl's model-based causal inference) Causality - Do Calculus Stefan",
+    "angle": "Correlation vs Intervention & Do-Calculus in Dynamic Systems",
+    "query": "separating correlation from intervention causality Pearl do-calculus structural causal models"
+  },
+  {
+    "url": "https://www.cs.ubc.ca/labs/lci/mlrg/slides/doCalc.pdf",
+    "title": "Introduction to Causal Calculus",
+    "description": "Calculus to discuss causality in a formal language by Judea Pearl A new operator, do(), marks an action or an intervention in the model. The ...",
+    "angle": "Correlation vs Intervention & Do-Calculus in Dynamic Systems",
+    "query": "separating correlation from intervention causality Pearl do-calculus structural causal models"
+  },
+  {
+    "url": "https://www.inference.vc/untitled/",
+    "title": "ML beyond Curve Fitting: An Intro to Causal Inference and do ...",
+    "description": "Once we have a causal diagram, we can emulate the effect of intervention by mutilating the causal network: deleting all edges that lead into ...",
+    "angle": "Correlation vs Intervention & Do-Calculus in Dynamic Systems",
+    "query": "separating correlation from intervention causality Pearl do-calculus structural causal models"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Causal_model",
+    "title": "Causal model",
+    "description": "# Causal model\n## Ladder of causation\n### Intervention\nThis level asserts specific causal relationships between events. Mathematically:\n\nwhere _do_ is an operator that signals the experimental intervention (doubling the price).\n\n## Interventions\n### Do calculus\nThe do calculus is the set of manipulations that are available to transform one expression into another, with the general goal of transforming expressions that contain the do operator into expressions that do not. [[7]](https://en.wikipedia.org/wiki/Causal_model#cite_note-:1-7): [238](https://books.google.com/books?id=9H0dDQAAQBAJ&pg=PA238)",
+    "angle": "Correlation vs Intervention & Do-Calculus in Dynamic Systems",
+    "query": "separating correlation from intervention causality Pearl do-calculus structural causal models"
+  },
+  {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9629435/",
+    "title": "What would have happened? Counterfactuals, hypotheticals ...",
+    "description": "by T Gerstenberg \u00b7 2022 \u00b7 Cited by 75 \u2014 A counterfactual simulation involves observing what actually happened, mentally travelling back in time to imagine a change to what actually happened, and then ...",
+    "angle": "Counterfactual Simulation & What-If Interventions",
+    "query": "counterfactual what-if simulation failure mitigation intervention dynamic causal graph"
+  },
+  {
+    "url": "https://cicl.stanford.edu/papers/gerstenberg2021omission.pdf",
+    "title": "A counterfactual simulation model of causation by omission",
+    "description": "by T Gerstenberg \u00b7 2021 \u00b7 Cited by 65 \u2014 the CSM accurately predicts people's causal judgments in a series of experiments that involve physically realistic dynamic collision events. ...",
+    "angle": "Counterfactual Simulation & What-If Interventions",
+    "query": "counterfactual what-if simulation failure mitigation intervention dynamic causal graph"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=DiewGd_HXYM",
+    "title": "Counterfactual simulation in causal cognition - IPAM at UCLA",
+    "description": "Tap to unmute\n\n2x\n\nCopy link\n\nInfo\n\nShopping\n\nIf playback doesn't begin shortly, try restarting your device.\n\n\u2022\n\nYou're signed out\n\nCancelConfirm\n\nUp next\n\nLive\n\nUpcoming\n\nCancelPlay Now\n\nShare\n\nInclude playlist\n\nPlease try again later.\n\n0:00\n\n0:00 / 1:01:17\n\nLive\n\n\u2022Watch full video\n\n\u2022\n\n\u2022\n\n1\n\n**401.** That\u2019s an error.\n\nThe server cannot process the request because it is malformed. It should not be retried. That\u2019s all we know.\n\nBack\n\n[![](https://www.youtube.com/watch?v=DiewGd_HXYM)](https://www.youtube.com/)\n\nSearch",
+    "angle": "Counterfactual Simulation & What-If Interventions",
+    "query": "counterfactual what-if simulation failure mitigation intervention dynamic causal graph"
+  },
+  {
+    "url": "https://arxiv.org/html/2406.08106v1",
+    "title": "Counterfactual-based Root Cause Analysis for Dynamical ...",
+    "description": "In this paper, we address these problems by modelling the dynamic causal system using a Residual Neural Network and deriving corresponding ...",
+    "angle": "Counterfactual Simulation & What-If Interventions",
+    "query": "counterfactual what-if simulation failure mitigation intervention dynamic causal graph"
+  },
+  {
+    "url": "https://www.pywhy.org/dowhy/v0.11/user_guide/causal_tasks/what_if/counterfactuals.html",
+    "title": "Computing Counterfactuals \u2014 DoWhy documentation",
+    "description": "Counterfactuals in graphical causal models are very similar to Simulating the Impact of Interventions, with an important difference: when performing ...",
+    "angle": "Counterfactual Simulation & What-If Interventions",
+    "query": "counterfactual what-if simulation failure mitigation intervention dynamic causal graph"
+  },
+  {
+    "url": "https://arxiv.org/html/2607.28497v1",
+    "title": "The Role of Causality in Algorithmic Recourse \u2020",
+    "description": "Algorithmic recourse aims to provide individuals with actionable changes to improve their predicted outcomes in high-stakes classification ...",
+    "angle": "Minimal Prescriptive Intervention & Recourse",
+    "query": "actionable recourse minimal intervention causal graph optimization failure prevention"
+  },
+  {
+    "url": "https://www.computer.org/csdl/proceedings-article/icdmw/2024/306300a805/25buKgu7LgY",
+    "title": "Learning Feasible Causal Algorithmic Recourse without ...",
+    "description": "Algorithmic recourse (AR) has made significant progress by identifying small perturbations in input features that can alter predictions, which provide a ...",
+    "angle": "Minimal Prescriptive Intervention & Recourse",
+    "query": "actionable recourse minimal intervention causal graph optimization failure prevention"
+  },
+  {
+    "url": "https://link.springer.com/chapter/10.1007/978-3-031-04083-2_8",
+    "title": "Towards Causal Algorithmic Recourse | Springer Nature Link",
+    "description": "by AH Karimi \u00b7 2020 \u00b7 Cited by 28 \u2014 Algorithmic recourse is concerned with aiding individuals who are unfavorably treated by automated decision-making systems to overcome their ...",
+    "angle": "Minimal Prescriptive Intervention & Recourse",
+    "query": "actionable recourse minimal intervention causal graph optimization failure prevention"
+  },
+  {
+    "url": "https://dl.acm.org/doi/pdf/10.1145/3696410.3714859",
+    "title": "Learning Feasible Causal Algorithmic Recourse: A Prior ...",
+    "description": "by H Wang \u00b7 2025 \u00b7 Cited by 6 \u2014 Algorithmic recourse (AR) we aim to develop a novel framework for causal algorithmic recourse that does not rely on neither prior causal graph or prior SCM. We ...",
+    "angle": "Minimal Prescriptive Intervention & Recourse",
+    "query": "actionable recourse minimal intervention causal graph optimization failure prevention"
+  },
+  {
+    "url": "https://scispace.com/pdf/towards-causal-algorithmic-recourse-1951ack9.pdf",
+    "title": "Towards Causal Algorithmic Recourse",
+    "description": "To find minimum cost interventions that achieve recourse with a given probability, we propose a gradient-based approach to solve the resulting optimisation ...",
+    "angle": "Minimal Prescriptive Intervention & Recourse",
+    "query": "actionable recourse minimal intervention causal graph optimization failure prevention"
+  },
+  {
+    "url": "https://www.dynatrace.com/news/blog/what-is-causal-ai-deterministic-ai/",
+    "title": "What is causal AI?",
+    "description": "Enter causal AI.\n\n## What is causal AI?\nWith this systematic, top-down approach, causal AI and\u00a0[modern deterministic AIOps](https://www.dynatrace.com/news/blog/what-is-aiops-2/)\u00a0provide a determinative basis for automatic anomaly detection, root-cause analysis, security risk ranking, and business impact assessment.\n\n## Applying causal AI to your organization\nDynatrace Davis\u00ae AI offers continuous [causal analysis](https://docs.dynatrace.com/docs/how-to-use-dynatrace/problem-detection-and-analysis/davis-ai-analysis/causal-correlation-analysis) to the code level that maps and understands the relationships between all of an organization\u2019s networks, applications, and services.",
+    "angle": "Commercial & Open Source Causal AI Platforms",
+    "query": "causal AI platforms causaLens decisionOS geminos DoWhy Dynatrace causal"
+  },
+  {
+    "url": "https://causalai.causalens.com/resources/white-papers/empower-experts-with-causal-ai/",
+    "title": "Empower Experts with Causal AI",
+    "description": "Causal AI empowers experts by utilising causal inference to make decisions based on cause and effect. Harness causality in your enterprise AI.",
+    "angle": "Commercial & Open Source Causal AI Platforms",
+    "query": "causal AI platforms causaLens decisionOS geminos DoWhy Dynatrace causal"
+  },
+  {
+    "url": "https://www.fortunebusinessinsights.com/causal-ai-market-112132",
+    "title": "Causal AI Market Size, Share & Forecast Report [2026-2034]",
+    "description": "# Causal AI Market Size, Share & Industry Analysis, By Component (Software and Services), By Deployment (Cloud, On-Premises, and Hybrid), By Enterprise Size (Large Enterprises and SMEs), By Application (Root Cause Analysis and Diagnostics, Scenario and Counterfactual Simulation, Decision Optimization and Prescriptive Action, and Causal Forecasting and Planning), By End-use Industry (BFSI, Healthcare and Life Sciences, Retail and Consumer Goods, Manufacturing, IT and Telecommunications, and Government and Defense), and Regional Forecast, 2026-2034\n## Causal AI Market Insights 2026-2034\nCausal AI refers to commercially monetized software platforms, enterprise applications, embedded modules, APIs, SDKs, and directly attributable services that use causal inference, causal discovery, structural causal models, counterfactual reasoning, treatment-effect estimation, intervention analysis, causal root-cause analysis, and causal decision optimization.\n\nTop players in the global market include causaLens, Causaly, Aitia, Bayesia, and Geminos Software.\n\n## **CAUSAL AI MARKET TRENDS**\nFor instance, in September 2024, causaLens launched an AI agent platform that combines large language models with causal reasoning and quantitative analysis to help users inspect complex business questions and generate actionable recommendations.\n\n## **MARKET DYNAMICS**\n### **MARKET DRIVERS**\n| Rank | Market Drivers | Overall Impact Rank | CAGR Contribution (2026-2034) | Impact: 2026-2028 | Impact: 2029-2031 | Impact: 2032-2034 |\n|-|-|-|-|-|-|-|\n| 1 | Growing demand for explainable, transparent, and trustworthy AI decisions across regulated and high-impact business processes is accelerating adoption of causal inference, counterfactual analysis, and intervention-based decision systems. | High | 10.2% | High | High | High |\n| 3 | Increasing integration of causal reasoning with generative AI and agentic AI is improving the reliability, transparency, and actionability of automated enterprise decisions. | High | 7.6% | Medium | High | High |\n| 4 | Growing use of causal AI for automated operational diagnostics is supporting faster root cause identification across IT systems, manufacturing operations, supply chains, and distributed enterprise environments. | High | 7.0% | Medium | High | High |\n\n## **COMPETITIVE LANDSCAPE**\n### **LIST OF KEY CAUSAL AI COMPANIES PROFILED**\n- [causaLens](https://www.causalai.causalens.com/product-overview) (U.K.)\n- Geminos Software (U.S.)\n- [Dynatrace](https://www.dynatrace.com/platform/artificial-intelligence) (U.S.)\n\n## **KEY INDUSTRY DEVELOPMENTS**\n- **June 2026:** Geminos Software launched Geminos PathWay, a family of purpose-built AI solutions supported by its CauseWay causal AI technology. The offering allows enterprises to develop working applications rapidly and transition them into production-ready systems.\n- **April 2025:** causaLens launched its AI data science agents as a Snowflake Native App on Snowflake Marketplace. The launch enables enterprises to automate forecasting, modeling, optimization, and analytical workflows without transferring data outside their Snowflake environments.",
+    "angle": "Commercial & Open Source Causal AI Platforms",
+    "query": "causal AI platforms causaLens decisionOS geminos DoWhy Dynatrace causal"
+  },
+  {
+    "url": "https://www.polarismarketresearch.com/industry-analysis/causal-ai-market",
+    "title": "Causal AI Market Size, Share & Growth Report, 2026\u20132034",
+    "description": "Causal AI platforms provide tools for causal inference, causal discovery, structural causal models and counterfactual analysis. AI causal engine inside the ...",
+    "angle": "Commercial & Open Source Causal AI Platforms",
+    "query": "causal AI platforms causaLens decisionOS geminos DoWhy Dynatrace causal"
+  },
+  {
+    "url": "https://www.reddit.com/r/MachineLearning/comments/17mxzli/d_what_do_you_fine_folks_think_of_this_causal_ai/",
+    "title": "[D] What do you fine folks think of this - Causal AI",
+    "description": "Stanford blog post - https://ssir.org/articles/entry/the_case_for_causal_ai Found this other link that seems more ready - https://causalens.com/ What ...",
+    "angle": "Commercial & Open Source Causal AI Platforms",
+    "query": "causal AI platforms causaLens decisionOS geminos DoWhy Dynatrace causal"
+  },
+  {
+    "url": "https://arxiv.org/html/2405.10527v1",
+    "title": "Hawkes Models And Their Applications",
+    "description": "# Hawkes Models And Their Applications\n## 1 Introduction\nThe basic Hawkes process is a stochastic process N\u2061(t)N(t) that counts the number of events (termed \u201carrivals\u201d) up to time tt, increasing in steps of size\u00a01 at random times.",
+    "angle": "Hybrid Continuous-Discrete Causal Frameworks",
+    "query": "hybrid continuous discrete causal models Hawkes process time series event failure"
+  },
+  {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034752/",
+    "title": "Simple discrete-time self-exciting models can describe ... - PMC",
+    "description": "by R Browning \u00b7 2021 \u00b7 Cited by 54 \u2014 In its original form, the Hawkes process is a continuous-time point process; however, the DTHP observes the occurrence of events at a discrete time resolution.",
+    "angle": "Hybrid Continuous-Discrete Causal Frameworks",
+    "query": "hybrid continuous discrete causal models Hawkes process time series event failure"
+  },
+  {
+    "url": "https://www.nature.com/articles/s41598-026-61539-x",
+    "title": "Modelling continuous-time fault contagion in power grids ...",
+    "description": "Most data-driven approaches model this in discrete time and cannot represent the precise timing or the triggering relationships between events.",
+    "angle": "Hybrid Continuous-Discrete Causal Frameworks",
+    "query": "hybrid continuous discrete causal models Hawkes process time series event failure"
+  },
+  {
+    "url": "https://hawkeslib.readthedocs.io/en/latest/tutorial.html",
+    "title": "Tutorial: Hawkes Processes \u2014 hawkeslib documentation",
+    "description": "By basing the analysis on a formalism of continuous time (events can occur at any time) and discrete events (occurrences are instantaneous) , the answers to ...",
+    "angle": "Hybrid Continuous-Discrete Causal Frameworks",
+    "query": "hybrid continuous discrete causal models Hawkes process time series event failure"
+  },
+  {
+    "url": "https://prateek-yadav.github.io/assets/pdf/birth.pdf",
+    "title": "Discrete Time Latent Hawkes Processes for Modeling ...",
+    "description": "We propose BIRTH, a Bayesian Hawkes process with latent states for modeling multidimensional causal event streams (See Algorithm 1). In BIRTH, each event is ...",
+    "angle": "Hybrid Continuous-Discrete Causal Frameworks",
+    "query": "hybrid continuous discrete causal models Hawkes process time series event failure"
+  }
+]

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CausalTwin AI: Dynamic Causal Digital Twin & Root Cause Intervention Engine</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --border: #334155;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 24px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+        h1 {
+            font-size: 24px;
+            margin: 0 0 6px 0;
+            color: var(--text);
+        }
+        .badge {
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-danger { background: rgba(239,68,68,0.2); color: var(--danger); border: 1px solid var(--danger); }
+        .badge-success { background: rgba(16,185,129,0.2); color: var(--success); border: 1px solid var(--success); }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        .col-12 { grid-column: span 12; }
+        .col-6 { grid-column: span 6; }
+        .col-4 { grid-column: span 4; }
+        .col-8 { grid-column: span 8; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        th { color: var(--text-muted); font-weight: 600; }
+        .rec-box {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 12px;
+        }
+        .trap-box {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--danger);
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 12px;
+        }
+        .dag-container {
+            background: #090d16;
+            border-radius: 8px;
+            border: 1px dashed var(--border);
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .dag-node {
+            position: absolute;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <h1>CausalTwin™: Continuous Causal Digital Twin Engine</h1>
+            <div style="color: var(--text-muted); font-size: 14px;">
+                Universal Cyber-Physical & Distributed Infrastructure Root Cause Discovery & Minimal Interventions
+            </div>
+        </div>
+        <div>
+            <span class="badge badge-danger">High Failure Risk Detected: 84.6%</span>
+        </div>
+    </header>
+
+    <div class="grid">
+        <!-- Causal DAG Discovery -->
+        <div class="card col-7">
+            <h2 style="font-size: 16px; margin-top: 0;">Dynamic Causal Graph (Discovered DAG Structure)</h2>
+            <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 12px;">
+                Identified using time-lagged conditional independence and regularized continuous optimization. Surgically separates upstream root-cause actuators from downstream observational symptoms.
+            </p>
+            <div class="dag-container" id="dagCanvas">
+                <!-- Visualized DAG layout -->
+                <div class="dag-node" style="top: 30px; left: 40px; background: #6366f1;">Workload (W)<br><small>Confounder</small></div>
+                <div class="dag-node" style="top: 120px; left: 190px; background: #ef4444; border: 2px solid #fff;">Actuator X (Intake)<br><small>True Root Cause</small></div>
+                <div class="dag-node" style="top: 20px; left: 240px; background: #10b981;">Cooling C<br><small>Counter-Actuator</small></div>
+                <div class="dag-node" style="top: 130px; left: 390px; background: #f59e0b;">Core Thermal Y<br><small>Internal State</small></div>
+                <div class="dag-node" style="top: 50px; left: 540px; background: #a855f7;">Symptom Z (Vibration)<br><small>Deceptive Symptom</small></div>
+                <div class="dag-node" style="top: 210px; left: 540px; background: #dc2626; border: 2px solid yellow;">Failure Risk<br><small>Target Event</small></div>
+                <svg style="position: absolute; width: 100%; height: 100%; pointer-events: none;">
+                    <defs>
+                        <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
+                        </marker>
+                        <marker id="arrow-causal" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444" />
+                        </marker>
+                    </defs>
+                    <!-- W -> X -->
+                    <line x1="140" y1="50" x2="200" y2="120" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+                    <!-- W -> C -->
+                    <line x1="140" y1="40" x2="240" y2="35" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+                    <!-- X -> Y (Key Causal Link) -->
+                    <line x1="310" y1="145" x2="390" y2="145" stroke="#ef4444" stroke-width="3" marker-end="url(#arrow-causal)" />
+                    <!-- C -> Y -->
+                    <line x1="320" y1="50" x2="400" y2="130" stroke="#10b981" stroke-width="2" marker-end="url(#arrow)" />
+                    <!-- Y -> Z (Symptom generation) -->
+                    <line x1="480" y1="140" x2="540" y2="70" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+                    <!-- Y -> Failure (True failure hazard) -->
+                    <line x1="480" y1="160" x2="540" y2="220" stroke="#ef4444" stroke-width="3" marker-end="url(#arrow-causal)" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Prescriptive Minimal Recourse -->
+        <div class="card col-5">
+            <h2 style="font-size: 16px; margin-top: 0;">Prescriptive Minimal Recourse Engine</h2>
+            <div class="rec-box">
+                <div style="font-weight: 700; color: var(--success); font-size: 14px; margin-bottom: 4px;">
+                    ✓ RECOMMENDED MINIMAL INTERVENTION
+                </div>
+                <div style="font-size: 13px; line-height: 1.5;">
+                    Reduce <strong>Actuator_X</strong> by <strong>7.1%</strong> (58.4 → 54.2)<br>
+                    <strong>Predicted Failure Risk:</strong> Drops from 84.6% → <strong>11.4%</strong> (Safe Threshold &lt; 20%)<br>
+                    <strong>Intervention Cost / Effort:</strong> Minimal (7.1 units).
+                </div>
+            </div>
+
+            <div class="trap-box">
+                <div style="font-weight: 700; color: var(--danger); font-size: 14px; margin-bottom: 4px;">
+                    ⚠ CORRELATIONAL TRAP AVOIDED
+                </div>
+                <div style="font-size: 13px; line-height: 1.5;">
+                    Conventional ML recommends clamping <strong>Symptom_Z</strong> (r = 0.94 correlation).<br>
+                    <strong>Causal Impact:</strong> 0.0% failure risk reduction. Symptom Z is a pure descendant effect with zero backward efficacy!
+                </div>
+            </div>
+        </div>
+
+        <!-- Correlation vs Intervention Breakdown -->
+        <div class="card col-6">
+            <h2 style="font-size: 16px; margin-top: 0;">Correlation vs. Intervention Disentanglement</h2>
+            <canvas id="corrChart" height="180"></canvas>
+        </div>
+
+        <!-- What-If Simulation Rollouts -->
+        <div class="card col-6">
+            <h2 style="font-size: 16px; margin-top: 0;">What-If Interventional Simulation Rollouts</h2>
+            <canvas id="rolloutChart" height="180"></canvas>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="card col-12">
+            <h2 style="font-size: 16px; margin-top: 0;">Multi-Variable Causal Attribution & Actionability Matrix</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Role in System</th>
+                        <th>Correlation with Failure</th>
+                        <th>Interventional Risk Reduction</th>
+                        <th>Intervention Feasibility</th>
+                        <th>Causal Diagnosis</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr>
+                        <td><strong>Actuator_X</strong></td>
+                        <td>Intake Flow / Valve</td>
+                        <td>+0.812</td>
+                        <td style="color: var(--success); font-weight: 700;">+73.2% (Drops risk to 11.4%)</td>
+                        <td>High (Controllable)</td>
+                        <td><span class="badge badge-success">Root Cause Driver</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cooling_C</strong></td>
+                        <td>Cooling Pump / Autoscaling</td>
+                        <td>-0.540</td>
+                        <td style="color: var(--success); font-weight: 600;">+38.5% (Drops risk to 46.1%)</td>
+                        <td>Medium (Controllable)</td>
+                        <td>Secondary Compensator</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Symptom_Z</strong></td>
+                        <td>Exhaust Vibration Sensor</td>
+                        <td style="color: var(--danger); font-weight: 700;">+0.938 (Misleading!)</td>
+                        <td style="color: var(--danger); font-weight: 700;">0.0% (Zero effect)</td>
+                        <td>None (Read-only Sensor)</td>
+                        <td><span class="badge badge-danger">Spurious Correlate / Symptom</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Workload_W</strong></td>
+                        <td>Ambient Operational Demand</td>
+                        <td>+0.645</td>
+                        <td>External Confounder</td>
+                        <td>Low (Exogenous)</td>
+                        <td>Ambient Driver</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Correlation vs Intervention Chart
+        const ctx1 = document.getElementById('corrChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: ['Actuator_X', 'Cooling_C', 'Symptom_Z', 'Workload_W'],
+                datasets: [
+                    {
+                        label: 'Historical Correlation (r)',
+                        data: [0.81, -0.54, 0.94, 0.65],
+                        backgroundColor: 'rgba(56, 189, 248, 0.7)',
+                        borderColor: '#38bdf8',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Actual Interventional Mitigation Gain',
+                        data: [0.73, 0.38, 0.00, 0.12],
+                        backgroundColor: 'rgba(16, 185, 129, 0.8)',
+                        borderColor: '#10b981',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { labels: { color: '#f8fafc' } }
+                },
+                scales: {
+                    y: { grid: { color: '#334155' }, ticks: { color: '#94a3b8' } },
+                    x: { grid: { color: '#334155' }, ticks: { color: '#94a3b8' } }
+                }
+            }
+        });
+
+        // What-If Rollouts Chart
+        const ctx2 = document.getElementById('rolloutChart').getContext('2d');
+        const timeLabels = ['t+0s', 't+1s', 't+2s', 't+3s', 't+4s', 't+5s', 't+6s', 't+7s', 't+8s'];
+        new Chart(ctx2, {
+            type: 'line',
+            data: {
+                labels: timeLabels,
+                datasets: [
+                    {
+                        label: 'Baseline (Do Nothing - Outage Imminent)',
+                        data: [84.6, 86.2, 88.9, 91.5, 93.8, 95.2, 97.0, 98.4, 99.1],
+                        borderColor: '#ef4444',
+                        backgroundColor: 'rgba(239, 68, 68, 0.15)',
+                        fill: true,
+                        tension: 0.3,
+                        borderWidth: 2.5
+                    },
+                    {
+                        label: 'Intervention on Actuator X (-7.1%)',
+                        data: [84.6, 68.2, 45.1, 28.4, 18.2, 14.1, 12.0, 11.5, 11.4],
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                        fill: true,
+                        tension: 0.3,
+                        borderWidth: 2.5
+                    },
+                    {
+                        label: 'Intervention on Symptom Z (-15% - Correlational Trap)',
+                        data: [84.6, 85.5, 87.8, 90.1, 92.4, 94.8, 96.2, 97.9, 98.5],
+                        borderColor: '#a855f7',
+                        borderDash: [5, 5],
+                        tension: 0.3,
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { labels: { color: '#f8fafc' } }
+                },
+                scales: {
+                    y: {
+                        grid: { color: '#334155' },
+                        ticks: { color: '#94a3b8', callback: v => v + '%' },
+                        suggestedMax: 100,
+                        suggestedMin: 0
+                    },
+                    x: { grid: { color: '#334155' }, ticks: { color: '#94a3b8' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

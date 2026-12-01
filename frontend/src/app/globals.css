@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-shell: #141415;
+  --color-sidebar: #0F0F10;
+  --color-card: #19191B;
+  --color-well: #111113;
+  --color-raised: #232325;
+
+  --color-actuator: #38BDF8;
+  --color-state: #4CC38A;
+  --color-failure: #E5484D;
+  --color-symptom: #E5A00D;
+  --color-event: #A1A1A6;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #141415;
+  --foreground: #EDEDED;
+  --ease-instrument: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html,
+body {
+  background-color: #141415;
+  color: #EDEDED;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141415;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(237, 237, 237, 0.14);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(237, 237, 237, 0.28);
+}
+
+/* Precision range slider for What-If Lab */
+input[type="range"].causal-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(237, 237, 237, 0.12);
+  outline: none;
+}
+
+input[type="range"].causal-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #EDEDED;
+  border: 2px solid #141415;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-instrument), background-color 140ms var(--ease-instrument);
+}
+
+input[type="range"].causal-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  background: #38BDF8;
+}
+
+input[type="range"].causal-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #EDEDED;
+  border: 2px solid #141415;
+  cursor: pointer;
+}
