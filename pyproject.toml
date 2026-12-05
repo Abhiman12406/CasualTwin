@@ -16,6 +16,7 @@ dependencies = [
     "networkx>=3.2",
     "matplotlib>=3.8",
     "fastapi>=0.115",
+    "python-multipart>=0.0.9",
     "uvicorn[standard]>=0.30",
     "duckdb>=1.1",
     "pydantic>=2.7",
