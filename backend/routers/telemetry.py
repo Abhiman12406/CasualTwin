@@ -178,6 +178,12 @@ async def stream_telemetry(
     max_frames: int | None = None,
 ) -> None:
     """Stream replay telemetry frames for ``run_id`` over WebSocket."""
+    origin = websocket.headers.get("origin")
+    allowed_origins = getattr(websocket.app.state, "cors_origins", [])
+    if origin and "*" not in allowed_origins and origin not in allowed_origins:
+        await websocket.close(code=1008, reason="Origin not allowed")
+        return
+
     service = get_service(websocket)
     await websocket.accept()
 
@@ -190,7 +196,8 @@ async def stream_telemetry(
 
     points = telemetry.points
     safe_start = max(0, start_idx)
-    safe_step = max(1, step_size)
+    safe_step = max(1, min(step_size, 1000))
+    safe_max_frames = min(max_frames, 20000) if max_frames is not None else 20000
     delay_s = max(0.0, min(interval_ms, 5000) / 1000.0)
     events_by_bucket: dict[int, list[dict[str, float | str]]] = {}
     for ev in telemetry.events:
@@ -206,7 +213,7 @@ async def stream_telemetry(
     sent = 0
     try:
         for idx in range(safe_start, len(points), safe_step):
-            if max_frames is not None and sent >= max_frames:
+            if sent >= safe_max_frames:
                 break
             pt = points[idx]
             frame_events = events_by_bucket.get(int(round(pt.timestamp_s)), [])

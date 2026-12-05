@@ -80,36 +80,68 @@ class WhatIfSimulator:
         paths = {v: np.zeros((n_rollouts, horizon_steps), dtype=float) for v in variables}
 
         base_buffers = self.scm.normalize_history(history)
-        anchor_values = {v: base_buffers[v][-1] for v in variables}
+        anchor_values = {v: float(base_buffers[v][-1]) for v in variables}
+        do_map = interventions or {}
 
-        for r in range(n_rollouts):
-            buffers = {v: list(vals) for v, vals in base_buffers.items()}
-            for t in range(horizon_steps):
-                noise_step = {v: float(noise_cube[r, t, idx]) for idx, v in enumerate(variables)}
-                nxt = self.scm.step(buffers, interventions=interventions, noise=noise_step)
-                # Keep un-intervened root drivers mean-reverting around current operating
-                # point so baseline rollouts reflect sustained drift without random-walk blowup.
-                do_map = interventions or {}
-                for v in variables:
-                    if v not in do_map and self.scm.equations[v].is_root:
-                        reverted = 0.85 * nxt[v] + 0.15 * anchor_values[v]
-                        meta = self.scm.node_metadata.get(v)
-                        if meta and meta.bounds is not None:
-                            reverted = float(np.clip(reverted, meta.bounds[0], meta.bounds[1]))
-                        nxt[v] = float(reverted)
+        full_buffers: dict[str, np.ndarray] = {}
+        init_lens: dict[str, int] = {}
+        for v in variables:
+            init_arr = np.asarray(base_buffers[v], dtype=float)
+            buf_len = len(init_arr)
+            init_lens[v] = buf_len
+            buf = np.empty((n_rollouts, buf_len + horizon_steps), dtype=float)
+            buf[:, :buf_len] = init_arr
+            full_buffers[v] = buf
 
-                    paths[v][r, t] = nxt[v]
-                    buffers[v].append(nxt[v])
-                    if len(buffers[v]) > self.scm.max_lag + 1:
-                        buffers[v].pop(0)
+        for t in range(horizon_steps):
+            step_buffers = {
+                v: full_buffers[v][:, t : t + init_lens[v]] for v in variables
+            }
+            noise_step = {v: noise_cube[:, t, idx] for idx, v in enumerate(variables)}
+            nxt = self.scm.step_batch(step_buffers, interventions=interventions, noise=noise_step)
+            for v in variables:
+                val = nxt[v]
+                if v not in do_map and self.scm.equations[v].is_root:
+                    val = 0.85 * val + 0.15 * anchor_values[v]
+                    meta = self.scm.node_metadata.get(v)
+                    if meta and meta.bounds is not None:
+                        val = np.clip(val, meta.bounds[0], meta.bounds[1])
+                paths[v][:, t] = val
+                full_buffers[v][:, init_lens[v] + t] = val
 
         return paths
+
+    def _build_noise_cube(self, cfg: SimulationConfig) -> np.ndarray:
+        rng = np.random.default_rng(cfg.seed)
+        variables = self.scm.variables
+        noise_cube = np.zeros((cfg.n_rollouts, cfg.horizon_steps, len(variables)), dtype=float)
+        for idx, var in enumerate(variables):
+            eq = self.scm.equations[var]
+            sigma = eq.innovation_std * 0.5 if eq.is_root else eq.residual_std
+            noise_cube[:, :, idx] = rng.normal(
+                0.0,
+                max(sigma * cfg.noise_scale, 1e-6),
+                size=(cfg.n_rollouts, cfg.horizon_steps),
+            )
+        return noise_cube
+
+    def prepare_baseline(
+        self,
+        history: pd.DataFrame | pd.Series | dict[str, float],
+        config: SimulationConfig | None = None,
+    ) -> tuple[np.ndarray, dict[str, TrajectoryStats]]:
+        """Precompute noise cube and baseline trajectory stats for repeated interventions."""
+        cfg = config or SimulationConfig()
+        noise_cube = self._build_noise_cube(cfg)
+        base_paths = self._run_rollout_ensemble(history, noise_cube, interventions=None)
+        return noise_cube, _summarize_rollouts(base_paths)
 
     def simulate(
         self,
         history: pd.DataFrame | pd.Series | dict[str, float],
         interventions: dict[str, float] | None = None,
         config: SimulationConfig | None = None,
+        precomputed_baseline: tuple[np.ndarray, dict[str, TrajectoryStats]] | None = None,
     ) -> SimulationResult:
         """Simulate baseline and intervened Monte Carlo trajectories over ``horizon_steps``."""
         cfg = config or SimulationConfig()
@@ -125,22 +157,14 @@ class WhatIfSimulator:
         if unknown:
             raise ValueError(f"Intervention target(s) not in SCM: {unknown}")
 
-        rng = np.random.default_rng(cfg.seed)
-        variables = self.scm.variables
-        noise_cube = np.zeros((cfg.n_rollouts, cfg.horizon_steps, len(variables)), dtype=float)
-        for idx, var in enumerate(variables):
-            eq = self.scm.equations[var]
-            sigma = eq.innovation_std * 0.5 if eq.is_root else eq.residual_std
-            noise_cube[:, :, idx] = rng.normal(
-                0.0,
-                max(sigma * cfg.noise_scale, 1e-6),
-                size=(cfg.n_rollouts, cfg.horizon_steps),
-            )
+        if precomputed_baseline is not None:
+            noise_cube, baseline_stats = precomputed_baseline
+        else:
+            noise_cube = self._build_noise_cube(cfg)
+            base_paths = self._run_rollout_ensemble(history, noise_cube, interventions=None)
+            baseline_stats = _summarize_rollouts(base_paths)
 
-        base_paths = self._run_rollout_ensemble(history, noise_cube, interventions=None)
         int_paths = self._run_rollout_ensemble(history, noise_cube, interventions=do_map)
-
-        baseline_stats = _summarize_rollouts(base_paths)
         intervened_stats = _summarize_rollouts(int_paths)
 
         base_final = float(baseline_stats[cfg.target_var].mean[-1])
@@ -167,6 +191,7 @@ class WhatIfSimulator:
         variable: str,
         delta_pct: float,
         config: SimulationConfig | None = None,
+        precomputed_baseline: tuple[np.ndarray, dict[str, TrajectoryStats]] | None = None,
     ) -> SimulationResult:
         """Simulate percentage intervention ``do(variable = current * (1 + delta_pct/100))``."""
         buffers = self.scm.normalize_history(history)
@@ -179,4 +204,9 @@ class WhatIfSimulator:
         if meta and meta.bounds is not None:
             target_val = float(np.clip(target_val, meta.bounds[0], meta.bounds[1]))
 
-        return self.simulate(history, interventions={variable: target_val}, config=config)
+        return self.simulate(
+            history,
+            interventions={variable: target_val},
+            config=config,
+            precomputed_baseline=precomputed_baseline,
+        )

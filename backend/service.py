@@ -116,10 +116,23 @@ def _compute_probe_reduction(
     history: pd.DataFrame,
     variable: str,
     sim_cfg: SimulationConfig,
+    precomputed_baseline: Any | None = None,
 ) -> float:
     """Compute signed interventional risk reduction at +/-30% choosing larger magnitude effect."""
-    res_neg = simulator.simulate_delta(history, variable=variable, delta_pct=-30.0, config=sim_cfg)
-    res_pos = simulator.simulate_delta(history, variable=variable, delta_pct=30.0, config=sim_cfg)
+    res_neg = simulator.simulate_delta(
+        history,
+        variable=variable,
+        delta_pct=-30.0,
+        config=sim_cfg,
+        precomputed_baseline=precomputed_baseline,
+    )
+    res_pos = simulator.simulate_delta(
+        history,
+        variable=variable,
+        delta_pct=30.0,
+        config=sim_cfg,
+        precomputed_baseline=precomputed_baseline,
+    )
     if abs(res_neg.risk_reduction) >= abs(res_pos.risk_reduction):
         return float(res_neg.risk_reduction)
     return float(res_pos.risk_reduction)
@@ -296,7 +309,10 @@ class CausalTwinService:
                     column_roles=column_roles,
                 )
         except Exception as exc:
-            raise InvalidRequestError(f"Failed to parse uploaded file '{filename}': {exc}") from exc
+            safe_name = Path(filename).name
+            raise InvalidRequestError(
+                f"Failed to parse uploaded file '{safe_name}'. Ensure it is valid CSV or JSON telemetry."
+            ) from exc
 
         return self._persist_loaded_dataset(loaded=loaded, seed=None, auto_discover=False)
 
@@ -570,9 +586,16 @@ class CausalTwinService:
         else:
             probe_vars = non_target_vars
 
+        baseline = simulator.prepare_baseline(history, probe_cfg) if probe_vars else None
         int_reductions: dict[str, float] = {}
         for var in probe_vars:
-            int_reductions[var] = _compute_probe_reduction(simulator, history, var, probe_cfg)
+            int_reductions[var] = _compute_probe_reduction(
+                simulator,
+                history,
+                var,
+                probe_cfg,
+                precomputed_baseline=baseline,
+            )
 
         nodes_payload: list[dict[str, Any]] = []
         for var in scm.variables:

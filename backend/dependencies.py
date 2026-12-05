@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+
 from fastapi import HTTPException, status
 from starlette.requests import HTTPConnection
 
@@ -11,6 +13,8 @@ from backend.service import (
     InvalidRequestError,
     RunNotFoundError,
 )
+
+logger = logging.getLogger(__name__)
 
 
 def get_service(conn: HTTPConnection) -> CausalTwinService:
@@ -24,4 +28,8 @@ def raise_http_for_service_error(exc: Exception) -> HTTPException:
         return HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc))
     if isinstance(exc, InvalidRequestError):
         return HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc))
-    return HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc))
+    logger.exception("Unhandled service error", exc_info=exc)
+    return HTTPException(
+        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        detail="Internal server error.",
+    )

@@ -415,6 +415,72 @@ class StructuralCausalModel:
 
         return next_state
 
+    def step_batch(
+        self,
+        buffers: dict[str, np.ndarray],
+        interventions: dict[str, float] | None = None,
+        noise: dict[str, np.ndarray] | None = None,
+    ) -> dict[str, np.ndarray]:
+        """Advance a batch of ``n_rollouts`` trajectories by one timestep in topological order."""
+        do_map = interventions or {}
+        eps_map = noise or {}
+        first_buf = next(iter(buffers.values()))
+        n_rollouts = int(first_buf.shape[0])
+        next_state: dict[str, np.ndarray] = {}
+
+        for node in self.topological_order:
+            if node in do_map:
+                next_state[node] = np.full(n_rollouts, float(do_map[node]), dtype=float)
+                continue
+
+            eq = self.equations[node]
+            eps = eps_map.get(node)
+            if eps is None:
+                eps_arr = np.zeros(n_rollouts, dtype=float)
+            else:
+                eps_arr = np.asarray(eps, dtype=float)
+
+            if eq.is_root:
+                val = buffers[node][:, -1] + eps_arr
+                meta = self.node_metadata.get(node)
+                if meta and meta.bounds is not None:
+                    val = np.clip(val, meta.bounds[0], meta.bounds[1])
+                next_state[node] = val.astype(float, copy=False)
+                continue
+
+            feats: list[np.ndarray] = []
+            for p_name, lag in eq.parents:
+                if lag == 0:
+                    feats.append(next_state[p_name])
+                else:
+                    p_buf = buffers[p_name]
+                    eff_lag = min(lag, p_buf.shape[1])
+                    feats.append(p_buf[:, -eff_lag])
+
+            if eq.include_self_lag:
+                feats.append(buffers[node][:, -1])
+
+            design_x = np.column_stack(feats)
+            if eq.neural_module is not None and eq.x_mean is not None and eq.x_std is not None:
+                import torch
+
+                feat_norm = (design_x.astype(np.float32) - eq.x_mean) / eq.x_std
+                with torch.no_grad():
+                    pred_norm = eq.neural_module(torch.from_numpy(feat_norm)).squeeze(-1).numpy()
+                raw_pred = eq.y_mean + eq.y_std * pred_norm.astype(float) + eps_arr
+            else:
+                raw_pred = eq.intercept + design_x @ eq.coefficients + eps_arr
+
+            if eq.is_probability:
+                next_state[node] = 1.0 / (1.0 + np.exp(-np.clip(raw_pred, -20.0, 20.0)))
+            else:
+                meta = self.node_metadata.get(node)
+                if meta and meta.bounds is not None:
+                    raw_pred = np.clip(raw_pred, meta.bounds[0], meta.bounds[1])
+                next_state[node] = raw_pred.astype(float, copy=False)
+
+        return next_state
+
     def rollout_deterministic(
         self,
         history: pd.DataFrame | pd.Series | dict[str, float],

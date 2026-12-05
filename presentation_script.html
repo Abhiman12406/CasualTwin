@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CausalTwin™ — Judge Demo Presentation Script</title>
+  <style>
+    :root {
+      --bg: #0f0f11;
+      --surface: #17171a;
+      --surface-2: #1f1f24;
+      --border: rgba(237, 237, 237, 0.1);
+      --text: #ededed;
+      --muted: #9a9aa2;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --purple: #a78bfa;
+      --font-size: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: var(--font-size);
+      line-height: 1.65;
+    }
+
+    /* Sticky Presenter Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: rgba(15, 15, 17, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+
+    button {
+      cursor: pointer;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    button:hover {
+      background: #292930;
+      border-color: rgba(237, 237, 237, 0.25);
+    }
+
+    button.primary {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--accent);
+    }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      max-width: 1280px;
+      margin: 0 auto;
+      gap: 28px;
+      padding: 28px 24px 80px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .toc {
+        position: static !important;
+      }
+    }
+
+    /* Sidebar TOC */
+    .toc {
+      position: sticky;
+      top: 76px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .toc h2 {
+      margin: 0 0 12px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .toc a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      margin-bottom: 4px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      transition: background 0.15s;
+    }
+
+    .toc a:hover {
+      background: var(--surface-2);
+    }
+
+    .toc .time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+
+    /* Main Content */
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .badge-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    /* Callout blocks */
+    .cue {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+
+    .cue-screen {
+      background: rgba(167, 139, 250, 0.1);
+      border-left: 3px solid var(--purple);
+    }
+
+    .cue-action {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 3px solid var(--amber);
+    }
+
+    .cue-result {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 3px solid var(--green);
+    }
+
+    .cue-why {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 14px 0;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .tag-screen { background: rgba(167, 139, 250, 0.22); color: var(--purple); }
+    .tag-action { background: rgba(251, 191, 36, 0.22); color: var(--amber); }
+    .tag-result { background: rgba(52, 211, 153, 0.22); color: var(--green); }
+    .tag-why    { background: rgba(56, 189, 248, 0.22); color: var(--accent); }
+
+    .speaker {
+      margin: 12px 0;
+      padding-left: 14px;
+      border-left: 2px solid rgba(237, 237, 237, 0.2);
+    }
+
+    .speaker p {
+      margin: 0 0 10px;
+    }
+
+    .speaker p:last-child {
+      margin-bottom: 0;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .metric-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .metric-box .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-box .val {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .val-rose { color: var(--rose); }
+    .val-green { color: var(--green); }
+    .val-accent { color: var(--accent); }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-2);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #e2e8f0;
+    }
+
+    ul {
+      margin: 8px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .qa-item {
+      padding: 14px 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .qa-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .qa-q {
+      font-weight: 600;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+
+    @media print {
+      .topbar, .toc { display: none; }
+      body { background: #fff; color: #111; }
+      .card { border-color: #ccc; background: #fff; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>CausalTwin™ — Judge Demo Presentation Script</span>
+    </div>
+    <div class="controls">
+      <span class="timer-display" id="timer">00:00</span>
+      <button class="primary" id="toggleTimerBtn" onclick="toggleTimer()">Start Timer</button>
+      <button onclick="resetTimer()">Reset</button>
+      <button onclick="changeFont(-1)" title="Decrease font size">A-</button>
+      <button onclick="changeFont(1)" title="Increase font size">A+</button>
+      <button onclick="window.print()">Print / PDF</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc">
+      <h2>Demo Flow (~5 Min)</h2>
+      <a href="#prep"><span>0. Pre-Demo Setup</span><span class="time">Prep</span></a>
+      <a href="#problem"><span>1. The Problem</span><span class="time">0:00</span></a>
+      <a href="#discovery"><span>2. Ingestion &amp; DAG</span><span class="time">0:50</span></a>
+      <a href="#whatif"><span>3. What-If Lab</span><span class="time">1:50</span></a>
+      <a href="#recourse"><span>4. Minimal Recourse</span><span class="time">3:05</span></a>
+      <a href="#audit"><span>5. Refutation Audit</span><span class="time">3:55</span></a>
+      <a href="#closing"><span>6. Closing</span><span class="time">4:40</span></a>
+      <a href="#qa"><span>Judge Q&amp;A Prep</span><span class="time">Q&amp;A</span></a>
+    </aside>
+
+    <main class="content">
+
+      <!-- 0. Pre-Demo Setup -->
+      <section class="card" id="prep">
+        <div class="section-header">
+          <h2>Pre-Demo Checklist</h2>
+          <span class="badge-time">Before You Speak</span>
+        </div>
+        <ul>
+          <li>Open the <strong>CausalTwin</strong> web UI on <strong>Causal Overview</strong> with the default <strong>valve-stiction</strong> scenario loaded (<code>seed=42</code>, <code>n_steps=300</code>).</li>
+          <li>Verify the sidebar health indicator shows DuckDB &amp; SQLite connected and the KPI Strip displays the active failure hazard.</li>
+          <li>Keep <code>python main_demo.py</code> ready in a terminal as a CLI/HTML dashboard backup.</li>
+        </ul>
+      </section>
+
+      <!-- 1. The Problem -->
+      <section class="card" id="problem">
+        <div class="section-header">
+          <h2>1. The Problem: Why Predictive AI Fails in Root-Cause Action</h2>
+          <span class="badge-time">0:00 – 0:50</span>
+        </div>
+
+        <div class="cue cue-screen">
+          <span class="tag tag-screen">Screen</span>
+          <span>Stay on <strong>Causal Overview</strong> — point to the <strong>KPI Strip</strong> and the <strong>Correlation vs. Intervention</strong> chart.</span>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="label">Baseline Failure Hazard</div>
+            <div class="val val-rose">83.5%</div>
+          </div>
+          <div class="metric-box">
+            <div class="label">Actuator_X Correlation</div>
+            <div class="val val-accent">+0.734</div>
+          </div>
+          <div class="metric-box">
+            <div class="label">Symptom_Z Correlation</div>
+            <div class="val val-accent">+0.567</div>
+          </div>
+        </div>
+
+        <div class="speaker">
+          <p>“Most industrial and cloud AI systems stop at <strong>Pearl’s Level 1: Association</strong> (<em>P(Y | X)</em>). They are great at telling you <em>that</em> a system is about to fail—like this <strong>83.5% failure hazard</strong> on our screen—but they cannot tell a <strong>true upstream root cause</strong> apart from a <strong>downstream symptom</strong>.”</p>
+          <p>“Look at the <strong>Correlation vs. Intervention</strong> chart: <code>Actuator_X</code> has a <strong>+0.734</strong> correlation with failure, and <code>Symptom_Z</code> has a <strong>+0.567</strong> correlation. A standard ML model or SHAP chart flags <em>both</em> as important.”</p>
+        </div>
+
+        <div class="cue cue-why">
+          <span class="tag tag-why">Why It Happens</span>
+          <div>
+            In observational data, both <code>Actuator_X</code> and <code>Symptom_Z</code> rise and fall together right before a failure. Because correlation is symmetric and non-directional, predictive models cannot see that intervening on <code>Symptom_Z</code> produces <strong>0.0% risk reduction</strong>—wasted effort while the system still crashes.
+          </div>
+        </div>
+
+        <div class="speaker">
+          <p>“We built <strong>CausalTwin</strong>: a continuous Causal Digital Twin AI engine that moves to <strong>Pearl’s Level 2 (Interventions)</strong> and <strong>Level 3 (Counterfactuals)</strong> to discover <em>why</em> a system is failing, simulate <em>what-if</em> interventions, and prescribe the <em>smallest</em> fix.”</p>
+        </div>
+      </section>
+
+      <!-- 2. Ingestion & Dynamic DAG -->
+      <section class="card" id="discovery">
+        <div class="section-header">
+          <h2>2. Dual-Stream Ingestion &amp; Dynamic Causal Discovery</h2>
+          <span class="badge-time">0:50 – 1:50</span>
+        </div>
+
+        <div class="cue cue-screen">
+          <span class="tag tag-screen">Screen</span>
+          <span>Click <strong>Telemetry Stream</strong> briefly, then click <strong>Dynamic DAG</strong> in the left sidebar.</span>
+        </div>
+
+        <div class="speaker">
+          <p>“Real-world systems don’t just emit regular sensor numbers—they emit continuous telemetry <em>and</em> irregular, asynchronous discrete event logs like alerts or valve-stiction spikes. In <strong>Telemetry Stream</strong>, CausalTwin synchronizes both streams using an <strong>exponential Hawkes-style decay kernel</strong> (<code>event_half_life_seconds = 5.0</code>).”</p>
+        </div>
+
+        <div class="cue cue-why">
+          <span class="tag tag-why">Why It Happens</span>
+          <div>
+            Instead of dropping discrete events or treating them as isolated spikes, the decay kernel converts point-process timestamps into a continuous intensity signal on the same 1-second telemetry grid, preserving the lingering physical impact of recent events.
+          </div>
+        </div>
+
+        <div class="speaker">
+          <p>“Next, in <strong>Dynamic DAG</strong>, CausalTwin runs time-lagged causal discovery (<code>DYNOTEARS</code>, <code>max_lag = 2</code>) under <strong>domain tier constraints</strong>:”</p>
+          <ul>
+            <li><strong>Tier 0 (Controllable Actuators):</strong> <code>Actuator_X</code> (%), <code>Feed_Rate</code> (L/min)</li>
+            <li><strong>Tier 1 (Internal Physical State):</strong> <code>Machine_Temp</code> (°C)</li>
+            <li><strong>Tier 2 (Downstream Outcomes):</strong> <code>Symptom_Z</code> (bar), <code>Failure_Risk</code></li>
+          </ul>
+        </div>
+
+        <div class="cue cue-why">
+          <span class="tag tag-why">Why The Graph Looks Like This</span>
+          <div>
+            The discovered structure is <code>Actuator_X → Machine_Temp → Failure_Risk</code> and <code>Machine_Temp → Symptom_Z</code>. Enforcing temporal lag ordering and domain tiers guarantees that causes precede effects and prevents downstream symptoms from ever being oriented backwards as parents of physical actuators.
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. What-If Lab -->
+      <section class="card" id="whatif">
+        <div class="section-header">
+          <h2>3. The Core Proof: What-If Lab &amp; Graphical Surgery</h2>
+          <span class="badge-time">1:50 – 3:05</span>
+        </div>
+
+        <div class="cue cue-screen">
+          <span class="tag tag-screen">Screen</span>
+          <span>Click <strong>What-If Lab</strong> in the left sidebar.</span>
+        </div>
+
+        <div class="speaker">
+          <p>“Now let’s prove <em>why</em> correlation is misleading using our <strong>What-If Lab</strong>, which fits a <strong>Structural Causal Model (SCM)</strong> and executes <strong>Pearl’s <code>do</code>-calculus</strong> (<em>P(Y | do(X = x))</em>). First, let’s intervene on <code>Symptom_Z</code>.”</p>
+        </div>
+
+        <div class="cue cue-action">
+          <span class="tag tag-action">Action</span>
+          <span>Select <code>Symptom_Z</code>, set the delta slider to <code>-30%</code> (or match the probe delta), and run the simulation.</span>
+        </div>
+
+        <div class="cue cue-result">
+          <span class="tag tag-result">Result</span>
+          <span><strong>0.0% interventional risk reduction</strong> — the failure trajectory stays flat.</span>
+        </div>
+
+        <div class="cue cue-why">
+          <span class="tag tag-why">Why This Is Happening</span>
+          <div>
+            In the DAG, <code>Machine_Temp</code> is a <strong>common cause (confounder)</strong> of both <code>Symptom_Z</code> and <code>Failure_Risk</code> (<code>Symptom_Z &larr; Machine_Temp &rarr; Failure_Risk</code>). That shared parent is why <code>Symptom_Z</code> has a +0.567 correlation with failure. When we apply <code>do(Symptom_Z = x)</code>, Pearl’s <strong>graphical surgery</strong> severs all incoming edges into <code>Symptom_Z</code>. Because there is <strong>no directed causal path</strong> from <code>Symptom_Z</code> to <code>Machine_Temp</code> or <code>Failure_Risk</code>, clamping <code>Symptom_Z</code> cannot propagate upstream—producing zero recovery.
+          </div>
+        </div>
+
+        <div class="speaker">
+          <p>“Now, let’s intervene on <code>Actuator_X</code>—our true upstream root cause.”</p>
+        </div>
+
+        <div class="cue cue-action">
+          <span class="tag tag-action">Action</span>
+          <span>Select <code>Actuator_X</code>, set the delta slider to <code>-32%</code>, and run the simulation.</span>
+        </div>
+
+        <div class="cue cue-result">
+          <span class="tag tag-result">Result</span>
+          <span><strong>+53.4% interventional risk reduction</strong> — the failure curve drops sharply.</span>
+        </div>
+
+        <div class="cue cue-why">
+          <span class="tag tag-why">Why This Is Happening</span>
+          <div>
+            <code>Actuator_X</code> has a <strong>directed causal path</strong> to failure through <code>Machine_Temp</code> (<code>Actuator_X &rarr; Machine_Temp &rarr; Failure_Risk</code>). Clamping <code>Actuator_X</code> lower via <code>do(Actuator_X = x)</code> propagates forward through the SCM equations at every time step, cooling <code>Machine_Temp</code> and driving <code>Failure_Risk</code> down.
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Minimal Recourse -->
+      <section class="card" id="recourse">
+        <div class="section-header">
+          <h2>4. Minimal Recourse: Smallest Safe Intervention</h2>
+          <span class="badge-time">3:05 – 3:55</span>
+        </div>
+
+        <div class="cue cue-screen">
+          <span class="tag tag-screen">Screen</span>
+          <span>Click <strong>Minimal Recourse</strong> in the left sidebar.</span>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="label">Prescribed Action</div>
+            <div class="val val-accent">Actuator_X -32%</div>
+          </div>
+          <div class="metric-box">
+            <div class="label">Predicted Failure Risk</div>
+            <div class="val val-green">83.5% &rarr; 18.9%</div>
+          </div>
+          <div class="metric-box">
+            <div class="label">Safety Threshold</div>
+            <div class="val">&lt; 20.0%</div>
+          </div>
+        </div>
+
+        <div class="speaker">
+          <p>“In production, you don’t want to shut down an actuator by 90% if you don’t have to—over-correcting hurts throughput. Our <strong>Minimal Recourse</strong> engine solves a constrained optimization over controllable Tier 0 actuators within their physical bounds (<code>10%–100%</code> for <code>Actuator_X</code>).”</p>
+          <p>“Using Monte Carlo forward rollouts (<code>n_rollouts = 80</code>, <code>horizon = 30</code> steps), it finds the <strong>smallest change</strong> (min ||&Delta;||) that brings failure risk below our <strong>20% safety threshold</strong>: reducing <code>Actuator_X</code> by <strong>32%</strong>, which drops risk from <strong>83.5% to 18.9%</strong>.”</p>
+        </div>
+
+        <div class="cue cue-why">
+          <span class="tag tag-why">Why This Exact Number (-32%)</span>
+          <div>
+            Any smaller reduction (e.g., -15% or -20%) leaves the Monte Carlo mean trajectory above the 20% safety boundary; -32% is the <strong>Pareto-minimal</strong> intervention that satisfies the safety constraint without unnecessary operational disruption. Clicking <strong>Apply</strong> sends this exact action straight into the What-If Lab to verify.
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Refutation Audit -->
+      <section class="card" id="audit">
+        <div class="section-header">
+          <h2>5. Refutation Audit: Proving the Result Isn’t Noise</h2>
+          <span class="badge-time">3:55 – 4:40</span>
+        </div>
+
+        <div class="cue cue-screen">
+          <span class="tag tag-screen">Screen</span>
+          <span>Click <strong>Refutation Audit</strong> in the left sidebar.</span>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="label">Placebo Treatment Test</div>
+            <div class="val val-green">0.0000 (PASS)</div>
+          </div>
+          <div class="metric-box">
+            <div class="label">Confounder Sensitivity</div>
+            <div class="val val-green">0.852 Stability</div>
+          </div>
+        </div>
+
+        <div class="speaker">
+          <p>“Before an operator trusts an AI recommendation in a high-stakes environment, we need proof the causal model isn’t hallucinating. CausalTwin automatically runs a <strong>Falsification &amp; Refutation Suite</strong>:”</p>
+        </div>
+
+        <div class="cue cue-why">
+          <span class="tag tag-why">Why Each Test Matters</span>
+          <div>
+            <ul>
+              <li><strong>Placebo Treatment Test (0.0000 false effect — PASS):</strong> Replaces <code>Actuator_X</code> with pure random noise and re-runs the causal estimator. Getting <code>0.0000</code> proves our SCM pipeline has zero systematic bias and isn’t fitting spurious correlations.</li>
+              <li><strong>Confounder Sensitivity (0.852 stability score &amp; Protective E-Value):</strong> Stress-tests the recommendation against hypothetical <em>unobserved</em> confounders. A score of <code>0.852</code> confirms that an unmeasured confounder would have to be unusually strong to overturn our recommendation.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Closing -->
+      <section class="card" id="closing">
+        <div class="section-header">
+          <h2>6. Closing</h2>
+          <span class="badge-time">4:40 – 5:00</span>
+        </div>
+
+        <div class="cue cue-screen">
+          <span class="tag tag-screen">Screen</span>
+          <span>Click back to <strong>Causal Overview</strong> so judges see the full command center.</span>
+        </div>
+
+        <div class="speaker">
+          <p>“To wrap up: <strong>CausalTwin</strong> bridges the gap between <em>predicting</em> failure and <em>preventing</em> it—by synchronizing continuous telemetry and event logs, discovering a tier-constrained dynamic DAG, separating correlation from <code>do</code>-calculus intervention, prescribing the minimal safe recourse, and validating every recommendation with automated refutation tests.”</p>
+          <p>“We also support live WebSocket streaming and custom CSV uploads right from the top bar. Thank you—we’d love to take your questions.”</p>
+        </div>
+      </section>
+
+      <!-- Judge Q&A -->
+      <section class="card" id="qa">
+        <div class="section-header">
+          <h2>Judge Q&amp;A Cheat-Sheet</h2>
+          <span class="badge-time">Q&amp;A</span>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-q">Q: Why is Symptom_Z correlated (+0.567) if it has 0% interventional effect?</div>
+          <div><strong>A:</strong> Fork / common-cause confounding: <code>Machine_Temp</code> drives both <code>Symptom_Z</code> and <code>Failure_Risk</code>. Observing <code>Symptom_Z</code> gives information about <code>Machine_Temp</code>, which predicts failure. Intervening on <code>Symptom_Z</code> breaks its incoming edge from <code>Machine_Temp</code>, leaving no causal path to affect <code>Failure_Risk</code>.</div>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-q">Q: Why not just use SHAP or standard ML feature importance?</div>
+          <div><strong>A:</strong> SHAP attributes predictive variance (<em>P(Y | X)</em>), not causal effect (<em>P(Y | do(X = x))</em>). SHAP will rank a downstream symptom like <code>Symptom_Z</code> highly because it is tightly coupled to <code>Machine_Temp</code>, misleading operators into treating symptoms instead of root causes.</div>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-q">Q: How do you prevent the causal graph from pointing backwards (e.g., symptom &rarr; actuator)?</div>
+          <div><strong>A:</strong> Two mechanisms work together: <strong>temporal lag ordering</strong> (<code>max_lag = 2</code>, so past causes future) and <strong>domain tier constraints</strong> (Tier 0 actuators &rarr; Tier 1 states &rarr; Tier 2 symptoms/risk).</div>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-q">Q: Does this only work on synthetic data?</div>
+          <div><strong>A:</strong> No—the backend supports built-in connectors, live WebSocket telemetry streaming, and custom CSV uploads right from the control bar, so any heterogeneous time-series and event dataset can be ingested and analyzed.</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    let seconds = 0;
+    let intervalId = null;
+    let fontSize = 16;
+
+    function formatTime(totalSec) {
+      const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("toggleTimerBtn");
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
+        btn.textContent = "Resume Timer";
+      } else {
+        intervalId = setInterval(() => {
+          seconds += 1;
+          document.getElementById("timer").textContent = formatTime(seconds);
+        }, 1000);
+        btn.textContent = "Pause Timer";
+      }
+    }
+
+    function resetTimer() {
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+      seconds = 0;
+      document.getElementById("timer").textContent = "00:00";
+      document.getElementById("toggleTimerBtn").textContent = "Start Timer";
+    }
+
+    function changeFont(delta) {
+      fontSize = Math.min(22, Math.max(13, fontSize + delta));
+      document.documentElement.style.setProperty("--font-size", fontSize + "px");
+    }
+  </script>
+</body>
+</html>
