@@ -19,8 +19,8 @@ services:
     runtime: node
     plan: free
     rootDir: frontend
-    buildCommand: npm ci --include=dev && npm run build && cp -r public .next/standalone/public && cp -r .next/static .next/standalone/.next/static
-    startCommand: node .next/standalone/server.js
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
     healthCheckPath: /
     envVars:
       - key: NODE_VERSION
