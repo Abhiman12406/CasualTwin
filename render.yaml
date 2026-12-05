@@ -10,7 +10,7 @@ services:
       - key: PYTHON_VERSION
         value: "3.11.11"
       - key: CAUSALTWIN_CORS_ORIGINS
-        sync: false # Set to JSON array of your frontend URL(s), e.g. ["https://causaltwin-web.onrender.com"]
+        value: '["https://causaltwin-web.onrender.com"]'
       - key: CAUSALTWIN_SEED_DEFAULT_RUN
         value: "true"
 
@@ -32,4 +32,4 @@ services:
       - key: NEXT_TELEMETRY_DISABLED
         value: "1"
       - key: NEXT_PUBLIC_API_BASE_URL
-        sync: false # Set to your backend Render URL (no trailing slash), e.g. https://causaltwin-api.onrender.com
+        value: https://causaltwin-api.onrender.com
