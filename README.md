@@ -1,78 +1,95 @@
-# CausalTwin™: Continuous Causal Digital Twin AI Engine
-### Discovers Why a System Is Failing, Simulates Interventions, and Recommends Minimal Actionable Recourse
+# CausalTwin™ — Continuous Causal Digital Twin AI Engine
+
+> **Live Frontend (Vercel):** `https://casual-twin-lake.vercel.app`  
+> **Backend API (Render):** `https://causaltwin-api-ot1p.onrender.com`
 
 ---
 
-## 📌 Overview
-Most AI and predictive maintenance systems operate on Pearl's Level 1 (Association / Observation: $P(Y \mid X)$). They identify that a failure is likely, but confuse high-correlation downstream symptoms (e.g. vibration sensor $Z$, alert count) with true upstream controllable root causes (e.g. valve intake $X$). Intervening on a symptom produces zero system recovery.
+## 1. Problem Statement
 
-**CausalTwin** elevates digital twins to Pearl's Level 2 (Intervention: $P(Y \mid \text{do}(X=x))$) and Level 3 (Counterfactuals). It continuously:
-1. Ingests heterogeneous continuous telemetry and asynchronous discrete event logs (via self-exciting Hawkes decay kernels).
-2. Discovers dynamic time-lagged Directed Acyclic Graphs (DAGs) under domain tier constraints.
-3. Calibrates Structural Causal Models (SCMs) and executes Pearl's do-calculus.
-4. Simulates multi-horizon forward "what-if" trajectories under candidate interventions.
-5. Prescribes Pareto-minimal actionable recourse: the smallest actuator adjustment that guarantees system safety.
-6. Validates recommendations against falsification tests (placebo treatment and confounder sensitivity).
+Most AI and predictive-maintenance systems operate at **Pearl's Level 1 (Association / Observation: $P(Y \mid X)$)**. In complex cyber-physical, manufacturing, energy, and cloud environments, dozens of sensors and alerts change simultaneously when a fault develops. Conventional ML models can predict *that* a failure is likely, but cannot reliably distinguish between:
+
+- **"Sensor Z is correlated with the failure"** *(a downstream symptom)*, and
+- **"Changing Actuator X would actually prevent the failure"** *(an upstream controllable root cause)*.
+
+Intervening on a correlated symptom produces **0% system recovery** and wastes critical response time.
 
 ---
 
-## 🚀 Quickstart
+## 2. Proposed Solution
 
-### Run the End-to-End Demonstration
-```bash
-python main_demo.py
+**CausalTwin™** elevates digital twins from correlation-based monitoring to **Pearl's Level 2 (Intervention: $P(Y \mid \text{do}(X = x))$)** and **Level 3 (Counterfactuals)**. It continuously builds and updates a causal representation of a dynamic system:
+
+1. **Dual-Stream Ingestion (`causaltwin/ingestion.py`):** Synchronizes continuous multivariate sensor telemetry with asynchronous discrete event logs using decaying **Hawkes intensity kernels**.
+2. **Tier-Constrained Dynamic Causal Discovery (`causaltwin/discovery.py`):** Discovers time-lagged Directed Acyclic Graphs (DAGs) under domain tier constraints (`actuator → state → symptom → failure`) so downstream symptoms cannot masquerade as root causes.
+3. **Structural Causal Model & Graphical Surgery (`causaltwin/scm.py`):** Fits SCMs (`neural` MLPs for compact systems, fast `native` ridge regression for 50+ channel industrial plants) and executes `do(X = x)` via `DoEngine` by severing incoming edges to the intervened variable.
+4. **Monte Carlo What-If Simulator (`causaltwin/simulator.py`):** Simulates multi-horizon forward trajectories (50–200 stochastic paths) under candidate interventions with confidence envelopes.
+5. **Minimal Actionable Recourse (`causaltwin/recommender.py`):** Searches controllable actuators for the smallest $\Delta\%$ adjustment that brings peak failure risk below the target safety threshold (e.g., 20%).
+6. **Confidence & Refutation Layer (`causaltwin/explanation.py`):** Validates every causal recommendation using automated **placebo-treatment** and **confounder-sensitivity** falsification tests.
+
+---
+
+## 3. Architecture
+
+```mermaid
+flowchart LR
+    UI["Next.js 16 Command Center<br/>(Vercel: React 19, Recharts, Tailwind CSS)"]
+    API["FastAPI + Uvicorn<br/>(Render: REST + WebSocket /ws/stream)"]
+    ENGINE["CausalTwin Engine<br/>(Discovery, SCM do-Calculus, Simulator, Recourse, Audit)"]
+    DUCK["DuckDB<br/>(Telemetry Points & Events)"]
+    SQLITE["SQLite<br/>(Runs, DAGs & Audits)"]
+
+    UI <-->|"HTTPS REST + WSS"| API
+    API <--> ENGINE
+    API <--> DUCK
+    API <--> SQLITE
 ```
 
-This runs:
-- Synthetic telemetry generation with progressive valve stiction drift causing an 83.5% failure hazard.
-- Causal discovery extracting the dynamic DAG.
-- Direct benchmark of Correlation vs. Interventional Risk Reduction:
-  - **Actuator X**: +0.734 correlation, **+53.4% interventional risk reduction** (True Root Cause).
-  - **Symptom Z**: +0.567 correlation, **0.0% interventional risk reduction** (Spurious Correlate / Symptom).
-- Prescriptive minimal recourse: recommends reducing Actuator X by 32% (drops failure risk to 18.9%, safely below the 20% limit).
-- What-if simulation rollouts comparing baseline trajectory vs Actuator X intervention vs Symptom Z intervention.
-- Automated refutation tests (Placebo test: passed with 0.0000 false effect; Confounder sensitivity: robust score 0.852).
-- Exports publication-quality PNG charts and a standalone interactive HTML dashboard.
+### Key Components & Tech Stack
+- **Causal AI Engine (`causaltwin/`):** Python 3.11+, NumPy, SciPy, Pandas, scikit-learn, NetworkX, Matplotlib (optional `dowhy`, `tigramite`, `torch`).
+- **Backend & Persistence (`backend/`):** FastAPI, Uvicorn, Pydantic v2 / `pydantic-settings`, **DuckDB** (columnar telemetry), **SQLite** (metadata & causal graphs), WebSockets.
+- **Frontend (`frontend/`):** Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, Recharts, Lucide React.
+- **Supported Datasets:** Built-in connectors for **Synthetic SCM Sandbox**, **Tennessee Eastman Process (TEP)**, **NASA C-MAPSS Turbofan**, **SWaT Water Treatment**, plus **custom CSV/JSON upload**.
 
 ---
 
-## 📊 Interactive Dashboard & Visualizations
-- **Interactive Dashboard**: [`visualizations/causaltwin_dashboard.html`](visualizations/causaltwin_dashboard.html) (Live Chart.js curves, interactive SVG DAG, decision tables).
-- **Time-Series Telemetry**: [`visualizations/telemetry_timeseries.png`](visualizations/telemetry_timeseries.png).
-- **Correlation vs. Intervention Chart**: [`visualizations/correlation_vs_intervention.png`](visualizations/correlation_vs_intervention.png).
-- **What-If Rollout Trajectories**: [`visualizations/what_if_simulation_rollouts.png`](visualizations/what_if_simulation_rollouts.png).
+## 4. Impact and Benefits
+
+- **Separates Root Cause from Symptoms:** Benchmarks *Observational Correlation $|r|$* against *Interventional Risk Reduction* side-by-side (e.g., in the valve-stiction scenario, `Actuator_X` achieves **+53.4%** interventional risk reduction while `Symptom_Z` yields **0.0%** despite high correlation).
+- **Minimal Operational Disruption:** Recommends the smallest actuator change needed to restore safety (e.g., `-32%` on `Actuator_X` to drop failure risk below `20%`) instead of costly full-system shutdowns.
+- **Verifiable Operator Trust:** Automated placebo and confounder-sensitivity audits guard against spurious recommendations before operators take action.
+- **Scales Across Domains:** Sub-3-second discovery on 50+ channel industrial plants (TEP) as well as compact cyber-physical twins and custom uploaded telemetry.
 
 ---
 
-## 📂 Codebase Structure
-- `causaltwin/ingestion.py`: Synchronizes continuous multi-channel telemetry with discrete point-process events using decaying intensity kernels.
-- `causaltwin/discovery.py`: Discovers dynamic time-lagged DAGs using partial correlation tests, autoregressive modeling, and domain background constraints.
-- `causaltwin/scm.py`: Structural Causal Model implementation with Pearl's graphical surgery (`DoEngine`) enforcing Interventional Invariance.
-- `causaltwin/simulator.py`: Multi-step forward horizon what-if simulator with Monte Carlo confidence envelopes.
-- `causaltwin/recommender.py`: Constrained recourse optimization searching for minimal actuator changes that bring failure probability below safety thresholds.
-- `causaltwin/explanation.py`: Natural-language diagnostic reasoning and falsification suite (Placebo treatment and confounder sensitivity tests).
-- `causaltwin/visualizer.py`: Visual diagnostics and standalone HTML5/JS dashboard generator.
-- `causaltwin/benchmark_data.py`: Synthetic cyber-physical / distributed microservice failure scenario generator with known ground-truth structural DAG.
-- `main_demo.py`: Fully integrated CLI demonstration executing all pipeline phases.
+## 5. Deployment
 
----
+### Local Development
+```bash
+# Backend
+pip install -e ".[dev]"
+uvicorn backend.main:app --reload --port 8000
 
-## 📑 Research Report
-For the complete research synthesis, see [`deep_research_causaltwin.md`](deep_research_causaltwin.md).
+# Frontend (in frontend/)
+npm ci
+npm run dev
+```
+Or run both services locally with Docker:
+```bash
+docker compose up --build
+```
 
----
+### Production: Frontend on Vercel + Backend on Render
 
-## ☁️ Production Deployment (Vercel + Render)
+1. **Backend on Render ([`render.yaml`](render.yaml)):**
+   - Deploy from the repository root using `render.yaml` (`causaltwin-api`, health check `/api/health`).
+   - Set environment variables in Render:
+     - `CAUSALTWIN_CORS_ORIGINS`: JSON array or comma-separated list of allowed frontend origins, e.g. `["https://casual-twin-lake.vercel.app"]`.
+     - `CAUSALTWIN_CORS_ORIGIN_REGEX` *(optional)*: Regex for Vercel preview URLs, e.g. `^https://casual-twin-lake(-[a-z0-9-]+)?\.vercel\.app$`.
+     - `CAUSALTWIN_SEED_DEFAULT_RUN`: `true` (seeds `demo-valve-stiction` on startup).
 
-### 1. Backend on Render (`render.yaml`)
-- Deploy from the repository root using [`render.yaml`](render.yaml) (service `causaltwin-api`, health check `/api/health`).
-- Set environment variables in Render:
-  - `CAUSALTWIN_CORS_ORIGINS`: JSON array of your Vercel domain(s), e.g. `["https://your-app.vercel.app"]`.
-  - `CAUSALTWIN_CORS_ORIGIN_REGEX` *(optional)*: Regex for Vercel preview deployments, e.g. `^https://your-app-.*\.vercel\.app$`.
-  - `CAUSALTWIN_SEED_DEFAULT_RUN`: `true` (seeds `demo-valve-stiction` on startup when the database is empty).
-
-### 2. Frontend on Vercel (`frontend/`)
-- Import the repository in Vercel and set **Root Directory** to `frontend`.
-- Set environment variables in Vercel:
-  - `NEXT_PUBLIC_API_BASE_URL`: Your Render backend URL, e.g. `https://causaltwin-api.onrender.com`.
-  - `NEXT_PUBLIC_WS_BASE_URL` *(optional)*: Derived automatically as `wss://...` from `NEXT_PUBLIC_API_BASE_URL` if omitted.
+2. **Frontend on Vercel ([`frontend/vercel.json`](frontend/vercel.json)):**
+   - Import the repository in Vercel and set **Root Directory** to `frontend`.
+   - Set environment variables in Vercel:
+     - `NEXT_PUBLIC_API_BASE_URL`: Your Render backend `https://...onrender.com` URL.
+     - `NEXT_PUBLIC_WS_BASE_URL` *(optional)*: Derived automatically as `wss://...` from `NEXT_PUBLIC_API_BASE_URL` if omitted.
