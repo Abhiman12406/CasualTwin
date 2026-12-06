@@ -41,21 +41,70 @@ Conventional AI and predictive-maintenance systems operate on **Pearl's Level 1 
 
 ## 3. Architecture
 
-### System Topology
+### Detailed Component & Data-Flow Topology
 
 ```mermaid
-flowchart LR
-    UI["Next.js 16 Command Center<br/>(Vercel: React 19, Recharts, Tailwind CSS)"]
-    API["FastAPI + Uvicorn<br/>(Render: REST + WebSocket /ws/stream)"]
-    ENGINE["CausalTwin Engine<br/>(Discovery, SCM do-Calculus, Simulator, Recourse, Audit)"]
-    DUCK["DuckDB<br/>(Telemetry Points & Events)"]
-    SQLITE["SQLite<br/>(Runs, DAGs & Audits)"]
+flowchart TB
+    subgraph VERCEL["Frontend Command Center (Vercel -- Next.js 16 / React 19)"]
+        direction TB
+        UI["UI Views & Panels (page.tsx)<br/>RunControls | KpiStrip | CausalGraphView | WhatIfLab<br/>TelemetryChart | CorrelationChart | RecoursePanel | CsvUploadModal"]
+        HOOK["Session State Hook<br/>(hooks/useCausalTwinSession.ts)"]
+        CLIENT["Typed REST & WS Client<br/>(lib/api.ts + lib/dagLayout.ts)"]
+        UI <--> HOOK <--> CLIENT
+    end
 
-    UI <-->|"HTTPS REST + WSS"| API
-    API <--> ENGINE
-    API <--> DUCK
-    API <--> SQLITE
+    subgraph RENDER["Backend API & Causal Engine (Render -- FastAPI / Uvicorn)"]
+        direction TB
+        MW["FastAPI App (backend/main.py)<br/>CORSMiddleware | Security Headers | Exception Handler"]
+        ROUTERS["API Routers (backend/routers/)<br/>telemetry.py (/api/runs, /ws/stream) | causal.py (/api/discover, /api/graph)<br/>simulate.py (/api/simulate) | recommend.py (/api/recommend, /api/explain)"]
+        SVC["Orchestration & In-Memory Cache<br/>(backend/service.py -- CausalTwinService)"]
+
+        subgraph ENGINE["CausalTwin AI Engine (causaltwin/)"]
+            direction LR
+            DS["datasets.py<br/>(Synthetic, TEP,<br/>C-MAPSS, SWaT)"] --> ING["ingestion.py<br/>(Hawkes Kernel<br/>Dual-Stream Sync)"]
+            ING --> DISC["discovery.py<br/>(Time-Lagged DAG<br/>+ Tier Constraints)"]
+            DISC --> SCM["scm.py<br/>(Neural/Ridge SCM<br/>+ DoEngine Surgery)"]
+            SCM --> SIM["simulator.py<br/>(Monte Carlo<br/>What-If Rollouts)"]
+            SCM --> REC["recommender.py<br/>(Minimal Actuator<br/>Recourse Search)"]
+            SCM --> EXP["explanation.py<br/>(Placebo & Confounder<br/>Refutation Audits)"]
+        end
+
+        subgraph STORAGE["Dual Persistence Layer (backend/db.py -- DatabaseManager)"]
+            direction LR
+            DUCK["DuckDB<br/>telemetry_points & discrete_events"]
+            SQLITE["SQLite<br/>runs, causal_graphs & audits"]
+        end
+
+        MW --> ROUTERS --> SVC
+        SVC <--> ENGINE
+        SVC <--> DUCK
+        SVC <--> SQLITE
+    end
+
+    CLIENT <-->|"HTTPS JSON + Multipart Upload"| MW
+    CLIENT <-->|"WSS Live Telemetry Stream"| MW
 ```
+
+### How Components Are Attached
+
+1. **Frontend UI -> Session Hook -> API Client (`frontend/src/`):**
+   - `app/page.tsx` composes the 6 dashboard views and passes user actions (switching datasets, dragging the What-If `delta%` slider, triggering recourse, or starting WebSocket replay) into `hooks/useCausalTwinSession.ts`.
+   - `useCausalTwinSession.ts` coordinates parallel hydration (`getHealth`, `listDatasets`, `listRuns`, `getTelemetry`, `getGraph`, `simulate`, `recommend`, `explain`) and delegates all network calls to `lib/api.ts`.
+   - `lib/api.ts` attaches `NEXT_PUBLIC_API_BASE_URL` for REST requests and automatically upgrades `https://` to `wss://` (or uses `NEXT_PUBLIC_WS_BASE_URL`) for `/ws/stream/{run_id}`.
+
+2. **Edge Middleware -> Routers -> Service (`backend/`):**
+   - `backend/main.py` wraps all routes in `CORSMiddleware` (validating `CAUSALTWIN_CORS_ORIGINS` and `CAUSALTWIN_CORS_ORIGIN_REGEX`), injects security headers (`X-Frame-Options`, `X-Content-Type-Options`, `CSP`), and registers a global exception handler so even unexpected `500` responses preserve CORS headers.
+   - `backend/dependencies.py` injects the singleton `CausalTwinService` (initialized in FastAPI `lifespan`) into the 4 modular routers under `backend/routers/`.
+   - `CausalTwinService` (`backend/service.py`) caches synchronized run artifacts (`_RunArtifacts`) in memory under a thread lock (`RLock`) so repeated simulations and recourse queries execute without re-reading raw telemetry from disk.
+
+3. **Service -> Dual Database Layer (`backend/db.py`):**
+   - **DuckDB** stores high-volume wide/melted time-series (`telemetry_points`) and discrete point-process logs (`discrete_events`) using bulk DataFrame view inserts.
+   - **SQLite** stores lightweight relational metadata (`runs`, `node_metadata`), serialized discovered DAGs/edges, and refutation audit results.
+
+4. **Service -> CausalTwin AI Pipeline (`causaltwin/`):**
+   - **Ingest:** `datasets.py` (or uploaded CSV/JSON) feeds `ingestion.py`, which aligns continuous sensors and Hawkes-decayed event intensities into a unified state table.
+   - **Discover & Fit:** `discovery.py` builds a tier-constrained, time-lagged DAG; `scm.py` fits node equations (`neural` MLP for `<= 15` nodes, `native` ridge regression for `> 15` nodes) and exposes `DoEngine` for graphical surgery.
+   - **Simulate, Prescribe & Audit:** `simulator.py`, `recommender.py`, and `explanation.py` all consume the fitted `StructuralCausalModel` to run counterfactual rollouts, find the minimal actuator fix, and verify causal robustness via placebo and confounder tests.
 
 ### API Surface (`backend/routers/`)
 
