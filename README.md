@@ -13,7 +13,7 @@
 
 ## 1. Problem Statement
 
-Conventional AI and predictive-maintenance systems operate on **Pearl's Level 1 (Association / Correlation: $P(Y \mid X)$)**. In complex manufacturing, energy, aerospace, water-treatment, and cloud environments, dozens of sensors and alerts spike together as a fault develops. A correlation-based model can predict *that* a failure is likely, but cannot distinguish between:
+Conventional AI and predictive-maintenance systems operate on **Pearl's Level 1 (Association / Correlation: `P(Y | X)`)**. In complex manufacturing, energy, aerospace, water-treatment, and cloud environments, dozens of sensors and alerts spike together as a fault develops. A correlation-based model can predict *that* a failure is likely, but cannot distinguish between:
 
 - **"Sensor Z is correlated with the failure"** *(a downstream symptom)*, and
 - **"Adjusting Actuator X will actually prevent the failure"** *(an upstream controllable root cause)*.
@@ -21,7 +21,7 @@ Conventional AI and predictive-maintenance systems operate on **Pearl's Level 1 
 | Paradigm | Question Answered | Outcome During an Incident |
 | :--- | :--- | :--- |
 | **Level 1: Association** | *What is correlated with failure?* | Flags downstream symptoms (`Symptom_Z`); intervening yields **0.0% recovery**. |
-| **Level 2: Intervention** | *What happens if we set $\text{do}(X = x)$?* | Isolates true causal levers (`Actuator_X`); quantifies actual risk reduction. |
+| **Level 2: Intervention** | *What happens if we set `do(X = x)`?* | Isolates true causal levers (`Actuator_X`); quantifies actual risk reduction. |
 | **Level 3: Counterfactual** | *What is the smallest fix to stay safe?* | Prescribes minimal actuator shift without unnecessary system shutdowns. |
 
 ---
