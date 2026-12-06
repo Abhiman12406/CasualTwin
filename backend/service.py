@@ -553,25 +553,27 @@ class CausalTwinService:
                 method=req.method,
             ),
         )
+        scm_backend = "neural" if len(discovery.dag.nodes) <= 15 else "native"
         scm = StructuralCausalModel.fit(
             data=artifacts.stream.data,
             dag=discovery.dag,
             node_metadata=artifacts.node_metadata,
-            config=SCMConfig(backend="neural"),
+            config=SCMConfig(backend=scm_backend),
         )
 
         history = artifacts.stream.data.tail(10)
         simulator = WhatIfSimulator(scm)
+        non_target_vars = [v for v in scm.variables if v != target_var]
+        is_large_graph = len(non_target_vars) > 15
         probe_cfg = SimulationConfig(
             horizon_steps=30,
-            n_rollouts=50,
+            n_rollouts=25 if is_large_graph else 50,
             target_var=target_var,
             seed=42,
         )
 
         # Evaluate Level 1 correlation vs. Level 2 interventional risk reduction
-        non_target_vars = [v for v in scm.variables if v != target_var]
-        if len(non_target_vars) > 15:
+        if is_large_graph:
             # Prioritize controllable actuators and top-correlated nodes for large graphs
             ranked = sorted(
                 non_target_vars,

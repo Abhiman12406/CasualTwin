@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import logging
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from backend.config import Settings
 from backend.db import DatabaseManager
@@ -15,6 +17,8 @@ from backend.dependencies import get_service
 from backend.routers import causal, recommend, simulate, telemetry
 from backend.schemas import BenchmarkRunCreateRequest, HealthResponse
 from backend.service import CausalTwinService
+
+logger = logging.getLogger(__name__)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -82,6 +86,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             )
             response.headers.setdefault("Cache-Control", "no-store")
         return response
+
+    @app_instance.exception_handler(Exception)
+    async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+        logger.exception("Unhandled error on %s %s", request.method, request.url.path)
+        return JSONResponse(
+            status_code=500,
+            content={"detail": f"{type(exc).__name__}: {exc}"},
+        )
 
     @app_instance.get("/api/health", response_model=HealthResponse, tags=["health"])
     @app_instance.get("/health", response_model=HealthResponse, tags=["health"])
