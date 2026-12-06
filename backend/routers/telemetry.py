@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 from typing import Annotated
 
 from fastapi import (
@@ -180,7 +181,14 @@ async def stream_telemetry(
     """Stream replay telemetry frames for ``run_id`` over WebSocket."""
     origin = websocket.headers.get("origin")
     allowed_origins = getattr(websocket.app.state, "cors_origins", [])
-    if origin and "*" not in allowed_origins and origin not in allowed_origins:
+    origin_regex = getattr(websocket.app.state, "cors_origin_regex", None)
+    origin_allowed = (
+        not origin
+        or "*" in allowed_origins
+        or origin in allowed_origins
+        or (origin_regex is not None and re.fullmatch(origin_regex, origin) is not None)
+    )
+    if not origin_allowed:
         await websocket.close(code=1008, reason="Origin not allowed")
         return
 

@@ -5,7 +5,6 @@ import { GitFork, Maximize2, Scissors, SlidersHorizontal, ZoomIn, ZoomOut } from
 import type { CausalGraphResponse, GraphEdgeSchema, GraphNodeSchema } from "@/lib/api";
 import {
   layoutNodes,
-  resolveVisualRole,
   selectDisplaySubgraph,
   type PositionedNode,
   type TierHeader,

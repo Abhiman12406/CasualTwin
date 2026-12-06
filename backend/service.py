@@ -311,7 +311,8 @@ class CausalTwinService:
         except Exception as exc:
             safe_name = Path(filename).name
             raise InvalidRequestError(
-                f"Failed to parse uploaded file '{safe_name}'. Ensure it is valid CSV or JSON telemetry."
+                f"Failed to parse uploaded file '{safe_name}'. "
+                "Ensure it is valid CSV or JSON telemetry."
             ) from exc
 
         return self._persist_loaded_dataset(loaded=loaded, seed=None, auto_discover=False)

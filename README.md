@@ -59,3 +59,20 @@ This runs:
 
 ## 📑 Research Report
 For the complete research synthesis, see [`deep_research_causaltwin.md`](deep_research_causaltwin.md).
+
+---
+
+## ☁️ Production Deployment (Vercel + Render)
+
+### 1. Backend on Render (`render.yaml`)
+- Deploy from the repository root using [`render.yaml`](render.yaml) (service `causaltwin-api`, health check `/api/health`).
+- Set environment variables in Render:
+  - `CAUSALTWIN_CORS_ORIGINS`: JSON array of your Vercel domain(s), e.g. `["https://your-app.vercel.app"]`.
+  - `CAUSALTWIN_CORS_ORIGIN_REGEX` *(optional)*: Regex for Vercel preview deployments, e.g. `^https://your-app-.*\.vercel\.app$`.
+  - `CAUSALTWIN_SEED_DEFAULT_RUN`: `true` (seeds `demo-valve-stiction` on startup when the database is empty).
+
+### 2. Frontend on Vercel (`frontend/`)
+- Import the repository in Vercel and set **Root Directory** to `frontend`.
+- Set environment variables in Vercel:
+  - `NEXT_PUBLIC_API_BASE_URL`: Your Render backend URL, e.g. `https://causaltwin-api.onrender.com`.
+  - `NEXT_PUBLIC_WS_BASE_URL` *(optional)*: Derived automatically as `wss://...` from `NEXT_PUBLIC_API_BASE_URL` if omitted.
